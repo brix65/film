@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barifilm - موقع الأفلام والمسلسلات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a1a;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* الواجهة الأولى */
+        #home-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(10, 10, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1925&q=80');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.5s ease;
+        }
+        
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #ff2e63;
+            text-shadow: 0 0 15px rgba(255, 46, 99, 0.7);
+            letter-spacing: 2px;
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 46, 99, 0.7), 0 0 20px rgba(255, 46, 99, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 46, 99, 0.9), 0 0 30px rgba(255, 46, 99, 0.7), 0 0 40px rgba(255, 46, 99, 0.5); }
+        }
+        
+        .welcome {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+            color: #e0e0ff;
+            max-width: 800px;
+            line-height: 1.6;
+        }
+        
+        .watch-btn {
+            background: linear-gradient(to right, #ff2e63, #ff6b9d);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.4rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 46, 99, 0.4);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .watch-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 46, 99, 0.6);
+            background: linear-gradient(to right, #ff084e, #ff4a87);
+        }
+        
+        .watch-btn i {
+            margin-left: 10px;
+        }
+        
+        /* الواجهة الثانية */
+        #categories-page {
+            display: none;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px 0;
+            border-bottom: 2px solid #252547;
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+            color: #ff2e63;
+        }
+        
+        .back-btn {
+            background-color: #252547;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .back-btn:hover {
+            background-color: #3a3a6e;
+            transform: translateX(-5px);
+        }
+        
+        .categories-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .category-card {
+            background: linear-gradient(to bottom right, #1a1a35, #252547);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #333366;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #ff2e63;
+        }
+        
+        .category-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+            color: #e0e0ff;
+        }
+        
+        .category-card p {
+            color: #a0a0cc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* صفحة الأفلام */
+        #movies-page {
+            display: none;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .movies-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #252547;
+        }
+        
+        .movies-title {
+            font-size: 2.2rem;
+            color: #ff2e63;
+        }
+        
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .movie-card {
+            background: linear-gradient(to bottom right, #1a1a35, #252547);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #333366;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+        }
+        
+        .movie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #ff2e63;
+        }
+        
+        .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-bottom: 2px solid #333366;
+        }
+        
+        .movie-info {
+            padding: 20px;
+        }
+        
+        .movie-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #e0e0ff;
+        }
+        
+        .movie-year {
+            color: #a0a0cc;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #a0a0cc;
+            border-top: 1px solid #252547;
+            font-size: 0.9rem;
+        }
+        
+        /* تأثيرات للانتقال بين الصفحات */
+        .fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        /* تنسيقات للهواتف */
+        @media (max-width: 768px) {
+            .logo { font-size: 2.5rem; }
+            .welcome { font-size: 1.4rem; }
+            .watch-btn { padding: 15px 35px; font-size: 1.2rem; }
+            .categories-container, .movies-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            .page-title, .movies-title { font-size: 1.8rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .logo { font-size: 2rem; }
+            .welcome { font-size: 1.2rem; }
+            .watch-btn { padding: 12px 30px; font-size: 1.1rem; }
+            .categories-container, .movies-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الواجهة الأولى -->
+    <div id="home-page">
+        <h1 class="logo">Barifilm</h1>
+        <p class="welcome">مرحباً بكم في موقع Barifilm للأفلام والمسلسلات. نحن نقدم أحدث وأشهر الأفلام والمسلسلات العربية والعالمية بجودة عالية. استمتع بمشاهدة ما تحب بدون إعلانات مزعجة.</p>
+        <button class="watch-btn" onclick="showCategories()">
+            شاهد الآن <i class="fas fa-play-circle"></i>
+        </button>
+    </div>
+    
+    <!-- الواجهة الثانية: التصنيفات -->
+    <div id="categories-page">
+        <div class="page-header">
+            <h2 class="page-title">تصنيفات الأفلام والمسلسلات</h2>
+            <button class="back-btn" onclick="showHomePage()">
+                <i class="fas fa-arrow-right"></i> الرجوع للصفحة الرئيسية
+            </button>
+        </div>
+        
+        <div class="categories-container">
+            <div class="category-card" onclick="showFastFuriousMovies()">
+                <h3>Fast and Furious</h3>
+                <p>استمتع بمشاهدة جميع أجزاء سلسلة Fast and Furious الشهيرة بالإضافة إلى الأفلام المرتبطة بها مثل Hobbs & Shaw.</p>
+            </div>
+            
+            <div class="category-card">
+                <h3>أفلام أكشن</h3>
+                <p>أقوى أفلام الأكشن والإثارة من هوليوود والعالم.</p>
+            </div>
+            
+            <div class="category-card">
+                <h3>أفلام رعب</h3>
+                <p>أكثر الأفلام رعباً وإثارة للخوف من مختلف أنحاء العالم.</p>
+            </div>
+            
+            <div class="category-card">
+                <h3>أفلام كوميديا</h3>
+                <p>أطرف وأمرح الأفلام الكوميدية للاستمتاع بوقت مليء بالضحك.</p>
+            </div>
+            
+            <div class="category-card">
+                <h3>مسلسلات عربية</h3>
+                <p>أشهر المسلسلات العربية الرمضانية والعادية.</p>
+            </div>
+            
+            <div class="category-card">
+                <h3>مسلسلات أجنبية</h3>
+                <p>أفضل المسلسلات العالمية والأجنبية بمختلف اللغات.</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Barifilm. جميع الحقوق محفوظة.</p>
+            <p>هذا الموقع لأغراض تعليمية وتجريبية فقط.</p>
+        </div>
+    </div>
+    
+    <!-- الواجهة الثالثة: أفلام Fast and Furious -->
+    <div id="movies-page">
+        <div class="movies-header">
+            <h2 class="movies-title">سلسلة Fast and Furious</h2>
+            <button class="back-btn" onclick="showCategoriesPage()">
+                <i class="fas fa-arrow-right"></i> الرجوع للتصنيفات
+            </button>
+        </div>
+        
+        <div class="movies-grid" id="movies-container">
+            <!-- سيتم إضافة الأفلام هنا عن طريق JavaScript -->
+        </div>
+        
+        <div class="footer">
+            <p>© 2023 Barifilm. جميع الحقوق محفوظة.</p>
+            <p>هذا الموقع لأغراض تعليمية وتجريبية فقط.</p>
+        </div>
+    </div>
+
+    <script>
+        // بيانات أفلام Fast and Furious
+        const fastFuriousMovies = [
+            {
+                id: 1,
+                title: "The Fast and the Furious",
+                year: "2001",
+                image: "https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-the-fast-and-the-furious-2001-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 2,
+                title: "2 Fast 2 Furious",
+                year: "2003",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-2-fast-2-furious-2003-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 3,
+                title: "The Fast and the Furious: Tokyo Drift",
+                year: "2006",
+                image: "https://images.unsplash.com/photo-1551524165-6b6e5a6166f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-the-fast-and-the-furious-tokyo-drift-2006-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 4,
+                title: "Fast & Furious",
+                year: "2009",
+                image: "https://images.unsplash.com/photo-1555212697-194d092e3b8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-fast-furious-2009-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 5,
+                title: "Fast Five",
+                year: "2011",
+                image: "https://images.unsplash.com/photo-1533104816931-20fa691ff6ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-fast-five-2011-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 6,
+                title: "Fast & Furious 6",
+                year: "2013",
+                image: "https://images.unsplash.com/photo-1585647347483-22b66260dfff?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-fast-furious-6-2013-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 7,
+                title: "Furious 7",
+                year: "2015",
+                image: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-furious-7-2015-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/"
+            },
+            {
+                id: 8,
+                title: "The Fate of the Furious",
+                year: "2017",
+                image: "https://images.unsplash.com/photo-1542204165-65bf26472b9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-the-fate-of-the-furious-2017-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 9,
+                title: "F9",
+                year: "2021",
+                image: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-f9-2021-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 10,
+                title: "Fast X",
+                year: "2023",
+                image: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-fast-x-2023-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            },
+            {
+                id: 11,
+                title: "Fast & Furious: Hobbs & Shaw",
+                year: "2019",
+                image: "https://images.unsplash.com/photo-1608889175127-28d217d25b9f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                link: "https://a.asd.homes/%d9%81%d9%8a%d9%84%d9%85-hobbs-shaw-2019-%d9%85%d8%aa%d8%b1%d8%ac%d9%85/watch/"
+            }
+        ];
+
+        // عرض الواجهة الأولى
+        function showHomePage() {
+            document.getElementById('home-page').style.display = 'flex';
+            document.getElementById('categories-page').style.display = 'none';
+            document.getElementById('movies-page').style.display = 'none';
+            
+            // إضافة تأثير fade-in
+            setTimeout(() => {
+                document.getElementById('home-page').classList.remove('fade-out');
+            }, 10);
+        }
+
+        // عرض واجهة التصنيفات
+        function showCategories() {
+            // تأثير fade-out للواجهة الأولى
+            document.getElementById('home-page').classList.add('fade-out');
+            
+            setTimeout(() => {
+                document.getElementById('home-page').style.display = 'none';
+                document.getElementById('categories-page').style.display = 'block';
+                document.getElementById('movies-page').style.display = 'none';
+                
+                // التمرير لأعلى الصفحة
+                window.scrollTo(0, 0);
+            }, 500);
+        }
+
+        // عرض أفلام Fast and Furious
+        function showFastFuriousMovies() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('categories-page').style.display = 'none';
+            document.getElementById('movies-page').style.display = 'block';
+            
+            // إنشاء بطاقات الأفلام
+            const moviesContainer = document.getElementById('movies-container');
+            moviesContainer.innerHTML = '';
+            
+            fastFuriousMovies.forEach(movie => {
+                const movieCard = document.createElement('div');
+                movieCard.className = 'movie-card';
+                movieCard.innerHTML = `
+                    <img src="${movie.image}" alt="${movie.title}" class="movie-poster">
+                    <div class="movie-info">
+                        <h3 class="movie-title">${movie.title}</h3>
+                        <p class="movie-year">سنة الإصدار: ${movie.year}</p>
+                    </div>
+                `;
+                
+                // عند النقر على الفيلم، يفتح الرابط في نافذة جديدة
+                movieCard.addEventListener('click', () => {
+                    window.open(movie.link, '_blank');
+                });
+                
+                moviesContainer.appendChild(movieCard);
+            });
+            
+            // التمرير لأعلى الصفحة
+            window.scrollTo(0, 0);
+        }
+
+        // العودة إلى صفحة التصنيفات
+        function showCategoriesPage() {
+            document.getElementById('home-page').style.display = 'none';
+            document.getElementById('categories-page').style.display = 'block';
+            document.getElementById('movies-page').style.display = 'none';
+            
+            // التمرير لأعلى الصفحة
+            window.scrollTo(0, 0);
+        }
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', () => {
+            showHomePage();
+        });
+    </script>
+</body>
+</html>
